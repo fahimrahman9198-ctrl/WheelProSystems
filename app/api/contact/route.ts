@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/contact";
 import { Resend } from "resend";
 
 const clip = (v: unknown, n = 200) => (typeof v === "string" ? v.trim().slice(0, n) : "");
@@ -23,19 +24,14 @@ export async function POST(req: Request) {
   }
 
   const key = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO;
-  if (!key || !to) {
-    // Not configured yet: log so leads aren't silently lost in development.
-    console.log("[contact] RESEND_API_KEY/CONTACT_TO not set. Lead:", lead);
-    return Response.json({ ok: true, delivered: false });
-  }
+  if (!key) return Response.json({ error: "Email service is unavailable" }, { status: 503 });
 
   const text = Object.entries(lead)
     .map(([k, v]) => `${k}: ${v || "-"}`)
     .join("\n");
   const { error } = await new Resend(key).emails.send({
     from: process.env.CONTACT_FROM ?? "WheelPro <onboarding@resend.dev>",
-    to,
+    to: contactEmail,
     replyTo: lead.email,
     subject: `New meeting request: ${lead.shop || lead.name}`,
     text,

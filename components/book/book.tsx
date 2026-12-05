@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/contact";
 import { ArrowButton } from "../ui/button";
 import { Reveal } from "../ui/motion";
 import { ContactForm } from "./contact-form";
@@ -45,8 +46,14 @@ export function Book() {
               Choose a time
             </ArrowButton>
           </div>
-          <p className="mb-3 text-[14px] text-ink-3">Prefer us to reach out? Send a meeting request.</p>
-          <ContactForm />
+          {process.env.RESEND_API_KEY ? (
+            <>
+              <p className="mb-3 text-[14px] text-ink-3">Prefer us to reach out? Send a meeting request.</p>
+              <ContactForm />
+            </>
+          ) : (
+            <p className="text-[15px] text-ink-2">Prefer email? <a className="font-medium text-ink underline underline-offset-2" href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+          )}
         </Reveal>
       </div>
     </section>

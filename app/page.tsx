@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/contact";
 import { Book } from "@/components/book/book";
 import { CaseStudy } from "@/components/case-study";
 import { Faq } from "@/components/faq";
@@ -24,7 +25,10 @@ export default function Home() {
             <Logo />
             <span>Built only for wheel refinishers.</span>
           </div>
-          <p>© 2026 WheelPro Systems · Sample jobs, names and prices on this page are illustrative.</p>
+          <div className="flex flex-col gap-1 md:text-right">
+            <a className="text-ink underline underline-offset-2" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            <p>© 2026 WheelPro Systems · Sample jobs, names and prices on this page are illustrative.</p>
+          </div>
         </div>
       </footer>
     </>

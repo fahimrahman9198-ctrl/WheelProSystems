@@ -15,7 +15,7 @@ Open http://localhost:3000. Add `?shop=Ace%20Wheels` to the URL to see the perso
 
 Copy `.env.example` to `.env.local` and fill in:
 
-- `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`: emails form submissions to you. Without them, submissions are only logged on the server.
+- `RESEND_API_KEY` and optionally `CONTACT_FROM`: enable the meeting request form, which goes to the contact address in `lib/contact.ts`. With no API key, the site displays a direct email link instead.
 
 ## Still to replace before launch
 
