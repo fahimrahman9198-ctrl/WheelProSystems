@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { bookingUrl } from "../book/booking-link";
 import { ArrowButton, GhostLink } from "../ui/button";
 import { easeOut } from "../ui/motion";
 import { startDial } from "./dial";
@@ -90,7 +91,7 @@ export function Hero() {
               ))}
             </motion.p>
             <motion.div {...rise(0.55)} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-5">
-              <ArrowButton href="#book">Book a meeting</ArrowButton>
+              <ArrowButton href={bookingUrl}>Book a meeting</ArrowButton>
               <GhostLink href="#services">See how it works</GhostLink>
             </motion.div>
           </div>

@@ -1,8 +1,8 @@
+import { ArrowButton } from "../ui/button";
 import { Reveal } from "../ui/motion";
 import { ContactForm } from "./contact-form";
 
-// Set NEXT_PUBLIC_CAL_LINK (e.g. "wheelpro/20min") to show the Cal.com calendar instead of the form.
-const calLink = process.env.NEXT_PUBLIC_CAL_LINK;
+import { bookingUrl } from "./booking-link";
 
 const agenda = [
   { t: "5 min", v: "How you get jobs today" },
@@ -38,18 +38,15 @@ export function Book() {
           </Reveal>
         </div>
         <Reveal delay={0.15} className="lg:col-span-7">
-          {calLink ? (
-            <div className="overflow-hidden rounded-lg bg-subtle">
-              <iframe
-                src={`https://cal.com/${calLink}?embed=true&theme=light`}
-                title="Book a 20-minute meeting with WheelPro"
-                className="h-[640px] w-full"
-                loading="lazy"
-              />
-            </div>
-          ) : (
-            <ContactForm />
-          )}
+          <div className="mb-5 grid gap-3 rounded-lg border border-line bg-subtle p-6 md:p-8">
+            <h3 className="t-h3">Book your free growth audit</h3>
+            <p className="text-[16px] text-ink-2">Pick an available time for a 20-minute Google Meet.</p>
+            <ArrowButton href={bookingUrl} className="mt-2 justify-self-start">
+              Choose a time
+            </ArrowButton>
+          </div>
+          <p className="mb-3 text-[14px] text-ink-3">Prefer us to reach out? Send a meeting request.</p>
+          <ContactForm />
         </Reveal>
       </div>
     </section>

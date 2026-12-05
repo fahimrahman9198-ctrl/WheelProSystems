@@ -15,7 +15,6 @@ Open http://localhost:3000. Add `?shop=Ace%20Wheels` to the URL to see the perso
 
 Copy `.env.example` to `.env.local` and fill in:
 
-- `NEXT_PUBLIC_CAL_LINK`: shows the Cal.com calendar in the booking section instead of the form.
 - `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`: emails form submissions to you. Without them, submissions are only logged on the server.
 
 ## Still to replace before launch

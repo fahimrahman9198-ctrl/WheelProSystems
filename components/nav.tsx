@@ -1,5 +1,6 @@
 "use client";
 
+import { bookingUrl } from "./book/booking-link";
 import { LogoLockup } from "@/components/ui/logo";
 
 const links = [
@@ -32,7 +33,7 @@ export function Nav() {
           ))}
         </nav>
         <a
-          href="#book"
+          href={bookingUrl}
           className="ml-auto inline-flex h-10 shrink-0 items-center rounded-md whitespace-nowrap bg-ink px-5 text-[14px] font-medium text-white transition-[background,transform] duration-[240ms] hover:-translate-y-px hover:bg-[#27272a] active:scale-[0.98] lg:ml-0 md:h-11 md:px-5 md:text-[15px]"
         >
           Book<span className="hidden sm:inline">&nbsp;a meeting</span>

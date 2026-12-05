@@ -118,7 +118,7 @@ export function ContactForm() {
           </>
         ) : (
           <>
-            Book my meeting <ArrowRight size={18} strokeWidth={1.75} className="transition-transform group-hover:translate-x-[3px]" />
+            Request a meeting <ArrowRight size={18} strokeWidth={1.75} className="transition-transform group-hover:translate-x-[3px]" />
           </>
         )}
       </button>
