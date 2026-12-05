@@ -1,6 +1,7 @@
 import { ArrowRight, Phone } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DemoWalkthrough } from "@/components/demo/walkthrough";
 import { Chapters, type Chapter } from "@/components/demo/service-chapters";
 import { SiteNav } from "@/components/demo/site-nav";
 import { QuickQuote } from "@/components/demo/quick-quote";
@@ -58,6 +59,8 @@ export default async function ShopSite({ params }: PageProps<"/demo/[shop]">) {
   return (
     <div className="-mb-24 overflow-x-clip pb-24">
       <SiteNav home={home} shopName={shop.name} tagline={tagline} phone={shop.phone} phoneHref={shop.phone ? telHref(shop.phone) : undefined} quote={quote} />
+
+      <DemoWalkthrough name={shop.name} slug={shop.slug} />
 
       {/* Hero */}
       <section className="relative mx-auto max-w-[1280px] px-5 pt-12 pb-14 md:px-8 md:pt-16 lg:pb-20">
